@@ -1,13 +1,12 @@
 use std::error::Error;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::collections::HashMap;
 
 
 pub fn read_instructions(file_path: &str) -> Result<String, Box<dyn Error>> {
     let file = File::open(file_path)?;
     let mut instructions = String::new();
-    BufReader::new(file).read_line(&mut instructions);
+    BufReader::new(file).read_line(&mut instructions)?;
     Ok(instructions)
 }
 
@@ -39,7 +38,6 @@ pub fn solve_part_two(instructions: &str) -> i64 {
     rearranged_instructions.extend(std::iter::repeat_n('r', n));
 
     for ch in waypoints.chars().rev() {
-        println!("Current char: {ch}");
         if ch == 'r' {
             break;
         }
@@ -48,9 +46,6 @@ pub fn solve_part_two(instructions: &str) -> i64 {
             rearranged_instructions.extend(std::iter::repeat_n(ch, n));
         }
     }
-
-    println!("Rearranged: {rearranged_instructions}");
-
 
     solve_part_one(&rearranged_instructions)
 }
